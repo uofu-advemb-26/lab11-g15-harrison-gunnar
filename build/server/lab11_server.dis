@@ -7,9 +7,9 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
   1 .text         0002f148  10000100  10000100  00001100  2**4
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
-  2 .rodata       000425b4  1002f248  1002f248  00030248  2**3
+  2 .rodata       000425c4  1002f248  1002f248  00030248  2**3
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
-  3 .binary_info  00000024  100717fc  100717fc  000727fc  2**2
+  3 .binary_info  00000024  1007180c  1007180c  0007280c  2**2
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
   4 .xip_ram      00000000  15000000  15000000  000748b8  2**0
                   CONTENTS
@@ -17,7 +17,7 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC
   6 .uninitialized_data 00000020  200000c0  200000c0  00075000  2**3
                   ALLOC
-  7 .data         000017d8  200000e0  10071820  000730e0  2**4
+  7 .data         000017d8  200000e0  10071830  000730e0  2**4
                   CONTENTS, ALLOC, LOAD, READONLY, CODE
   8 .tdata        00000000  200018b8  200018b8  000748b8  2**0
                   CONTENTS, ALLOC, LOAD, DATA, THREAD_LOCAL
@@ -25,7 +25,7 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC, THREAD_LOCAL
  10 .tbss_space   00000000  200018b8  200018b8  000748b8  2**0
                   CONTENTS
- 11 .bss          0003008c  200018b8  10072ff8  000748b8  2**3
+ 11 .bss          0003008c  200018b8  10073008  000748b8  2**3
                   ALLOC
  12 .tls0         00000000  20031944  20031944  000748b8  2**0
                   CONTENTS
@@ -216,8 +216,8 @@ Disassembly of section .text:
 
 100001d4 <__default_isrs_end>:
 100001d4:	7188ebf2 	.word	0x7188ebf2
-100001d8:	100717fc 	.word	0x100717fc
-100001dc:	10071820 	.word	0x10071820
+100001d8:	1007180c 	.word	0x1007180c
+100001dc:	10071830 	.word	0x10071830
 100001e0:	10000238 	.word	0x10000238
 100001e4:	e71aa390 	.word	0xe71aa390
 
@@ -280,13 +280,13 @@ Disassembly of section .text:
 10000236:	4770      	bx	lr
 
 10000238 <data_cpy_table>:
-10000238:	10071820 	.word	0x10071820
+10000238:	10071830 	.word	0x10071830
 1000023c:	200000e0 	.word	0x200000e0
 10000240:	200018b8 	.word	0x200018b8
-10000244:	10072ff8 	.word	0x10072ff8
+10000244:	10073008 	.word	0x10073008
 10000248:	20040000 	.word	0x20040000
 1000024c:	20040000 	.word	0x20040000
-10000250:	10072ff8 	.word	0x10072ff8
+10000250:	10073008 	.word	0x10073008
 10000254:	20041000 	.word	0x20041000
 10000258:	20041000 	.word	0x20041000
 1000025c:	00000000 	.word	0x00000000
@@ -6216,7 +6216,7 @@ Disassembly of section .text:
 100032f4:	d095      	beq.n	10003222 <_ftoa+0x2e2>
 100032f6:	e722      	b.n	1000313e <_ftoa+0x1fe>
 100032f8:	1002f418 	.word	0x1002f418
-100032fc:	10034320 	.word	0x10034320
+100032fc:	10034330 	.word	0x10034330
 
 10003300 <_vsnprintf>:
 10003300:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -6636,9 +6636,9 @@ Disassembly of section .text:
 1000363e:	e687      	b.n	10003350 <_vsnprintf+0x50>
 10003640:	10003301 	.word	0x10003301
 10003644:	2000651c 	.word	0x2000651c
-10003648:	10034180 	.word	0x10034180
-1000364c:	100341c4 	.word	0x100341c4
-10003650:	10034210 	.word	0x10034210
+10003648:	10034190 	.word	0x10034190
+1000364c:	100341d4 	.word	0x100341d4
+10003650:	10034220 	.word	0x10034220
 10003654:	00009041 	.word	0x00009041
 10003658:	9a0b      	ldr	r2, [sp, #44]	@ 0x2c
 1000365a:	3828      	subs	r0, #40	@ 0x28
@@ -7909,7 +7909,7 @@ Disassembly of section .text:
 10004052:	4798      	blx	r3
 10004054:	e7f2      	b.n	1000403c <stdio_out_chars_crlf+0x74>
 10004056:	46c0      	nop			@ (mov r8, r8)
-10004058:	10034370 	.word	0x10034370
+10004058:	10034380 	.word	0x10034380
 
 1000405c <stdio_buffered_printer>:
 1000405c:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
@@ -8751,7 +8751,7 @@ Disassembly of section .text:
 100047a4:	f7fc fb76 	bl	10000e94 <mutex_init>
 100047a8:	e7b4      	b.n	10004714 <stdio_usb_init+0x30>
 100047aa:	46c0      	nop			@ (mov r8, r8)
-100047ac:	1007181c 	.word	0x1007181c
+100047ac:	1007182c 	.word	0x1007182c
 100047b0:	200114b0 	.word	0x200114b0
 100047b4:	20031927 	.word	0x20031927
 100047b8:	10004619 	.word	0x10004619
@@ -8764,12 +8764,12 @@ Disassembly of section .text:
 100047d0 <tud_descriptor_device_cb>:
 100047d0:	4800      	ldr	r0, [pc, #0]	@ (100047d4 <tud_descriptor_device_cb+0x4>)
 100047d2:	4770      	bx	lr
-100047d4:	100343ec 	.word	0x100343ec
+100047d4:	100343fc 	.word	0x100343fc
 
 100047d8 <tud_descriptor_configuration_cb>:
 100047d8:	4800      	ldr	r0, [pc, #0]	@ (100047dc <tud_descriptor_configuration_cb+0x4>)
 100047da:	4770      	bx	lr
-100047dc:	10034398 	.word	0x10034398
+100047dc:	100343a8 	.word	0x100343a8
 
 100047e0 <tud_descriptor_string_cb>:
 100047e0:	b510      	push	{r4, lr}
@@ -8824,7 +8824,7 @@ Disassembly of section .text:
 10004844:	2003171c 	.word	0x2003171c
 10004848:	00000409 	.word	0x00000409
 1000484c:	20002da0 	.word	0x20002da0
-10004850:	10034380 	.word	0x10034380
+10004850:	10034390 	.word	0x10034390
 10004854:	20002da2 	.word	0x20002da2
 
 10004858 <_retrieve_unique_id_on_boot>:
@@ -9170,7 +9170,7 @@ Disassembly of section .text:
 10004af8 <tud_descriptor_bos_cb>:
 10004af8:	4800      	ldr	r0, [pc, #0]	@ (10004afc <tud_descriptor_bos_cb+0x4>)
 10004afa:	4770      	bx	lr
-10004afc:	100344a8 	.word	0x100344a8
+10004afc:	100344b8 	.word	0x100344b8
 
 10004b00 <tud_vendor_control_xfer_cb>:
 10004b00:	b570      	push	{r4, r5, r6, lr}
@@ -9196,14 +9196,14 @@ Disassembly of section .text:
 10004b28:	339f      	adds	r3, #159	@ 0x9f
 10004b2a:	f000 fee9 	bl	10005900 <tud_control_xfer>
 10004b2e:	e7f7      	b.n	10004b20 <tud_vendor_control_xfer_cb+0x20>
-10004b30:	10034400 	.word	0x10034400
+10004b30:	10034410 	.word	0x10034410
 
 10004b34 <usbd_app_driver_get_cb>:
 10004b34:	2301      	movs	r3, #1
 10004b36:	7003      	strb	r3, [r0, #0]
 10004b38:	4800      	ldr	r0, [pc, #0]	@ (10004b3c <usbd_app_driver_get_cb+0x8>)
 10004b3a:	4770      	bx	lr
-10004b3c:	100344cc 	.word	0x100344cc
+10004b3c:	100344dc 	.word	0x100344dc
 
 10004b40 <tud_cdc_line_coding_cb>:
 10004b40:	784b      	ldrb	r3, [r1, #1]
@@ -9736,7 +9736,7 @@ Disassembly of section .text:
 10004f80:	2003190e 	.word	0x2003190e
 10004f84:	10004b35 	.word	0x10004b35
 10004f88:	20001d54 	.word	0x20001d54
-10004f8c:	10034594 	.word	0x10034594
+10004f8c:	100345a4 	.word	0x100345a4
 
 10004f90 <tud_task_ext>:
 10004f90:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -10127,14 +10127,14 @@ Disassembly of section .text:
 100052c0:	e67c      	b.n	10004fbc <tud_task_ext+0x2c>
 100052c2:	e7ea      	b.n	1000529a <tud_task_ext+0x30a>
 100052c4:	20001324 	.word	0x20001324
-100052c8:	100344ec 	.word	0x100344ec
+100052c8:	100344fc 	.word	0x100344fc
 100052cc:	20001f5c 	.word	0x20001f5c
 100052d0:	20001f04 	.word	0x20001f04
-100052d4:	10034594 	.word	0x10034594
+100052d4:	100345a4 	.word	0x100345a4
 100052d8:	2003190e 	.word	0x2003190e
 100052dc:	20001d54 	.word	0x20001d54
 100052e0:	20031910 	.word	0x20031910
-100052e4:	10034510 	.word	0x10034510
+100052e4:	10034520 	.word	0x10034520
 100052e8:	20001f08 	.word	0x20001f08
 100052ec:	10004b01 	.word	0x10004b01
 100052f0:	7a23      	ldrb	r3, [r4, #8]
@@ -10551,10 +10551,10 @@ Disassembly of section .text:
 1000564c:	e4b6      	b.n	10004fbc <tud_task_ext+0x2c>
 1000564e:	46c0      	nop			@ (mov r8, r8)
 10005650:	2003190e 	.word	0x2003190e
-10005654:	10034594 	.word	0x10034594
+10005654:	100345a4 	.word	0x100345a4
 10005658:	20001d54 	.word	0x20001d54
 1000565c:	20001f18 	.word	0x20001f18
-10005660:	10034538 	.word	0x10034538
+10005660:	10034548 	.word	0x10034548
 10005664:	9a0b      	ldr	r2, [sp, #44]	@ 0x2c
 10005666:	2a01      	cmp	r2, #1
 10005668:	d04d      	beq.n	10005706 <tud_task_ext+0x776>
@@ -13082,7 +13082,7 @@ Disassembly of section .text:
 10006b44:	f7fb fa34 	bl	10001fb0 <__wrap___aeabi_uidiv>
 10006b48:	1c42      	adds	r2, r0, #1
 10006b4a:	e7ba      	b.n	10006ac2 <async_context_task+0x112>
-10006b4c:	10034118 	.word	0x10034118
+10006b4c:	10034128 	.word	0x10034128
 10006b50:	0000ea61 	.word	0x0000ea61
 10006b54:	03938700 	.word	0x03938700
 10006b58:	000003e7 	.word	0x000003e7
@@ -13208,7 +13208,7 @@ Disassembly of section .text:
 10006c66:	2201      	movs	r2, #1
 10006c68:	4252      	negs	r2, r2
 10006c6a:	e7db      	b.n	10006c24 <async_context_freertos_remove_when_pending_worker+0xc8>
-10006c6c:	10034118 	.word	0x10034118
+10006c6c:	10034128 	.word	0x10034128
 10006c70:	0000ea61 	.word	0x0000ea61
 10006c74:	03938700 	.word	0x03938700
 10006c78:	000003e7 	.word	0x000003e7
@@ -13320,7 +13320,7 @@ Disassembly of section .text:
 10006d66:	4252      	negs	r2, r2
 10006d68:	e7db      	b.n	10006d22 <async_context_freertos_release_lock+0xa6>
 10006d6a:	46c0      	nop			@ (mov r8, r8)
-10006d6c:	10034118 	.word	0x10034118
+10006d6c:	10034128 	.word	0x10034128
 10006d70:	0000ea61 	.word	0x0000ea61
 10006d74:	03938700 	.word	0x03938700
 10006d78:	000003e7 	.word	0x000003e7
@@ -13446,7 +13446,7 @@ Disassembly of section .text:
 10006e86:	2201      	movs	r2, #1
 10006e88:	4252      	negs	r2, r2
 10006e8a:	e7db      	b.n	10006e44 <async_context_freertos_add_at_time_worker+0xc8>
-10006e8c:	10034118 	.word	0x10034118
+10006e8c:	10034128 	.word	0x10034128
 10006e90:	0000ea61 	.word	0x0000ea61
 10006e94:	03938700 	.word	0x03938700
 10006e98:	000003e7 	.word	0x000003e7
@@ -13572,7 +13572,7 @@ Disassembly of section .text:
 10006fa6:	2201      	movs	r2, #1
 10006fa8:	4252      	negs	r2, r2
 10006faa:	e7db      	b.n	10006f64 <async_context_freertos_add_when_pending_worker+0xc8>
-10006fac:	10034118 	.word	0x10034118
+10006fac:	10034128 	.word	0x10034128
 10006fb0:	0000ea61 	.word	0x0000ea61
 10006fb4:	03938700 	.word	0x03938700
 10006fb8:	000003e7 	.word	0x000003e7
@@ -13698,7 +13698,7 @@ Disassembly of section .text:
 100070c6:	2201      	movs	r2, #1
 100070c8:	4252      	negs	r2, r2
 100070ca:	e7db      	b.n	10007084 <async_context_freertos_remove_at_time_worker+0xc8>
-100070cc:	10034118 	.word	0x10034118
+100070cc:	10034128 	.word	0x10034128
 100070d0:	0000ea61 	.word	0x0000ea61
 100070d4:	03938700 	.word	0x03938700
 100070d8:	000003e7 	.word	0x000003e7
@@ -13781,7 +13781,7 @@ Disassembly of section .text:
 1000717e:	6833      	ldr	r3, [r6, #0]
 10007180:	e7ef      	b.n	10007162 <async_context_freertos_init+0x86>
 10007182:	46c0      	nop			@ (mov r8, r8)
-10007184:	100345b4 	.word	0x100345b4
+10007184:	100345c4 	.word	0x100345c4
 10007188:	1000695d 	.word	0x1000695d
 1000718c:	1002f4b8 	.word	0x1002f4b8
 10007190:	1002f4cc 	.word	0x1002f4cc
@@ -14001,7 +14001,7 @@ Disassembly of section .text:
 1000732e:	d1bf      	bne.n	100072b0 <async_context_base_execute_once+0x80>
 10007330:	e7cf      	b.n	100072d2 <async_context_base_execute_once+0xa2>
 10007332:	46c0      	nop			@ (mov r8, r8)
-10007334:	10034118 	.word	0x10034118
+10007334:	10034128 	.word	0x10034128
 
 10007338 <clear_lwip_context>:
 10007338:	2200      	movs	r2, #0
@@ -14510,7 +14510,7 @@ Disassembly of section .text:
 10007760:	50c2      	str	r2, [r0, r3]
 10007762:	e7f3      	b.n	1000774c <dns_setserver+0x4>
 10007764:	20002e40 	.word	0x20002e40
-10007768:	100348b8 	.word	0x100348b8
+10007768:	100348c8 	.word	0x100348c8
 
 1000776c <dns_tmr>:
 1000776c:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
@@ -15412,7 +15412,7 @@ Disassembly of section .text:
 10007ed2:	46b0      	mov	r8, r6
 10007ed4:	bdf0      	pop	{r4, r5, r6, r7, pc}
 10007ed6:	46c0      	nop			@ (mov r8, r8)
-10007ed8:	100345ec 	.word	0x100345ec
+10007ed8:	100345fc 	.word	0x100345fc
 10007edc:	2000f680 	.word	0x2000f680
 10007ee0:	2000ff0c 	.word	0x2000ff0c
 
@@ -15441,7 +15441,7 @@ Disassembly of section .text:
 10007f14:	4802      	ldr	r0, [pc, #8]	@ (10007f20 <memp_malloc+0x3c>)
 10007f16:	f7f8 fbb9 	bl	1000068c <panic>
 10007f1a:	46c0      	nop			@ (mov r8, r8)
-10007f1c:	100345ec 	.word	0x100345ec
+10007f1c:	100345fc 	.word	0x100345fc
 10007f20:	1002f6e0 	.word	0x1002f6e0
 
 10007f24 <memp_free>:
@@ -15466,7 +15466,7 @@ Disassembly of section .text:
 10007f4c:	4802      	ldr	r0, [pc, #8]	@ (10007f58 <memp_free+0x34>)
 10007f4e:	f7f8 fb9d 	bl	1000068c <panic>
 10007f52:	46c0      	nop			@ (mov r8, r8)
-10007f54:	100345ec 	.word	0x100345ec
+10007f54:	100345fc 	.word	0x100345fc
 10007f58:	1002f704 	.word	0x1002f704
 
 10007f5c <netif_do_set_ipaddr.isra.0>:
@@ -15603,7 +15603,7 @@ Disassembly of section .text:
 1000806a:	4798      	blx	r3
 1000806c:	2201      	movs	r2, #1
 1000806e:	e7b7      	b.n	10007fe0 <netif_set_addr+0x20>
-10008070:	100348b8 	.word	0x100348b8
+10008070:	100348c8 	.word	0x100348c8
 
 10008074 <netif_remove>:
 10008074:	b570      	push	{r4, r5, r6, lr}
@@ -17174,7 +17174,7 @@ Disassembly of section .text:
 10008d44:	200114c8 	.word	0x200114c8
 10008d48:	2003193c 	.word	0x2003193c
 10008d4c:	200114dc 	.word	0x200114dc
-10008d50:	1003468b 	.word	0x1003468b
+10008d50:	1003469b 	.word	0x1003469b
 10008d54:	2330      	movs	r3, #48	@ 0x30
 10008d56:	5ee2      	ldrsh	r2, [r4, r3]
 10008d58:	4971      	ldr	r1, [pc, #452]	@ (10008f20 <tcp_slowtmr+0x4ec>)
@@ -17389,7 +17389,7 @@ Disassembly of section .text:
 10008f1a:	f7f7 fbb7 	bl	1000068c <panic>
 10008f1e:	46c0      	nop			@ (mov r8, r8)
 10008f20:	00007ffe 	.word	0x00007ffe
-10008f24:	10034694 	.word	0x10034694
+10008f24:	100346a4 	.word	0x100346a4
 10008f28:	00007fff 	.word	0x00007fff
 10008f2c:	1002f99c 	.word	0x1002f99c
 10008f30:	1002f970 	.word	0x1002f970
@@ -19694,7 +19694,7 @@ Disassembly of section .text:
 1000a29a:	f7f6 f9f7 	bl	1000068c <panic>
 1000a29e:	4805      	ldr	r0, [pc, #20]	@ (1000a2b4 <sys_timeouts_init+0x88>)
 1000a2a0:	f7f6 f9f4 	bl	1000068c <panic>
-1000a2a4:	100346ac 	.word	0x100346ac
+1000a2a4:	100346bc 	.word	0x100346bc
 1000a2a8:	2000ff38 	.word	0x2000ff38
 1000a2ac:	1000a195 	.word	0x1000a195
 1000a2b0:	1002ff3c 	.word	0x1002ff3c
@@ -19905,7 +19905,7 @@ Disassembly of section .text:
 1000a450:	20031718 	.word	0x20031718
 1000a454:	20001328 	.word	0x20001328
 1000a458:	0000ffff 	.word	0x0000ffff
-1000a45c:	100348b8 	.word	0x100348b8
+1000a45c:	100348c8 	.word	0x100348c8
 
 1000a460 <udp_sendto_if_src>:
 1000a460:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -20486,7 +20486,7 @@ Disassembly of section .text:
 1000a90e:	e7f8      	b.n	1000a902 <dhcp_inc_pcb_refcount+0x4a>
 1000a910:	2003191d 	.word	0x2003191d
 1000a914:	20002dc8 	.word	0x20002dc8
-1000a918:	100348b8 	.word	0x100348b8
+1000a918:	100348c8 	.word	0x100348c8
 1000a91c:	1000b04d 	.word	0x1000b04d
 1000a920:	1002ffe4 	.word	0x1002ffe4
 
@@ -20975,7 +20975,7 @@ Disassembly of section .text:
 1000ad12:	f7f5 fcbb 	bl	1000068c <panic>
 1000ad16:	46c0      	nop			@ (mov r8, r8)
 1000ad18:	20002dc8 	.word	0x20002dc8
-1000ad1c:	100348b4 	.word	0x100348b4
+1000ad1c:	100348c4 	.word	0x100348c4
 1000ad20:	10030028 	.word	0x10030028
 
 1000ad24 <dhcp_discover>:
@@ -21128,8 +21128,8 @@ Disassembly of section .text:
 1000ae56:	f7f5 fc19 	bl	1000068c <panic>
 1000ae5a:	46c0      	nop			@ (mov r8, r8)
 1000ae5c:	20002dc8 	.word	0x20002dc8
-1000ae60:	100348b8 	.word	0x100348b8
-1000ae64:	100348b4 	.word	0x100348b4
+1000ae60:	100348c8 	.word	0x100348c8
+1000ae64:	100348c4 	.word	0x100348c4
 1000ae68:	10030028 	.word	0x10030028
 
 1000ae6c <dhcp_select.isra.0>:
@@ -21356,8 +21356,8 @@ Disassembly of section .text:
 1000b036:	4804      	ldr	r0, [pc, #16]	@ (1000b048 <dhcp_select.isra.0+0x1dc>)
 1000b038:	f7f5 fb28 	bl	1000068c <panic>
 1000b03c:	20002dc8 	.word	0x20002dc8
-1000b040:	100348b8 	.word	0x100348b8
-1000b044:	100348b4 	.word	0x100348b4
+1000b040:	100348c8 	.word	0x100348c8
+1000b044:	100348c4 	.word	0x100348c4
 1000b048:	10030028 	.word	0x10030028
 
 1000b04c <dhcp_recv>:
@@ -21738,7 +21738,7 @@ Disassembly of section .text:
 1000b342:	e717      	b.n	1000b174 <dhcp_recv+0x128>
 1000b344:	200062e4 	.word	0x200062e4
 1000b348:	20002dcc 	.word	0x20002dcc
-1000b34c:	100346d4 	.word	0x100346d4
+1000b34c:	100346e4 	.word	0x100346e4
 1000b350:	0000fffd 	.word	0x0000fffd
 1000b354:	0000fff9 	.word	0x0000fff9
 1000b358:	20002dd8 	.word	0x20002dd8
@@ -21909,8 +21909,8 @@ Disassembly of section .text:
 1000b4b8:	e663      	b.n	1000b182 <dhcp_recv+0x136>
 1000b4ba:	46c0      	nop			@ (mov r8, r8)
 1000b4bc:	20002dd8 	.word	0x20002dd8
-1000b4c0:	100347c4 	.word	0x100347c4
-1000b4c4:	100348b8 	.word	0x100348b8
+1000b4c0:	100347d4 	.word	0x100347d4
+1000b4c4:	100348c8 	.word	0x100348c8
 
 1000b4c8 <dhcp_network_changed_link_up>:
 1000b4c8:	6a83      	ldr	r3, [r0, #40]	@ 0x28
@@ -22244,7 +22244,7 @@ Disassembly of section .text:
 1000b77e:	f7f4 ff85 	bl	1000068c <panic>
 1000b782:	46c0      	nop			@ (mov r8, r8)
 1000b784:	20002dc8 	.word	0x20002dc8
-1000b788:	100348b8 	.word	0x100348b8
+1000b788:	100348c8 	.word	0x100348c8
 1000b78c:	2003191d 	.word	0x2003191d
 1000b790:	100300a4 	.word	0x100300a4
 1000b794:	10030028 	.word	0x10030028
@@ -22546,7 +22546,7 @@ Disassembly of section .text:
 1000ba08:	2000ff30 	.word	0x2000ff30
 1000ba0c:	00000432 	.word	0x00000432
 1000ba10:	20002dc8 	.word	0x20002dc8
-1000ba14:	100348b4 	.word	0x100348b4
+1000ba14:	100348c4 	.word	0x100348c4
 1000ba18:	00000422 	.word	0x00000422
 1000ba1c:	10030028 	.word	0x10030028
 
@@ -22759,7 +22759,7 @@ Disassembly of section .text:
 1000bbd6:	f7f4 fd59 	bl	1000068c <panic>
 1000bbda:	46c0      	nop			@ (mov r8, r8)
 1000bbdc:	20002dc8 	.word	0x20002dc8
-1000bbe0:	100348b8 	.word	0x100348b8
+1000bbe0:	100348c8 	.word	0x100348c8
 1000bbe4:	2003191d 	.word	0x2003191d
 1000bbe8:	100300a4 	.word	0x100300a4
 1000bbec:	10030028 	.word	0x10030028
@@ -22936,8 +22936,8 @@ Disassembly of section .text:
 1000bd60:	7523      	strb	r3, [r4, #20]
 1000bd62:	e7cf      	b.n	1000bd04 <etharp_tmr+0x28>
 1000bd64:	20002028 	.word	0x20002028
-1000bd68:	100348bc 	.word	0x100348bc
-1000bd6c:	100348c4 	.word	0x100348c4
+1000bd68:	100348cc 	.word	0x100348cc
+1000bd6c:	100348d4 	.word	0x100348d4
 
 1000bd70 <etharp_cleanup_netif>:
 1000bd70:	b570      	push	{r4, r5, r6, lr}
@@ -23144,8 +23144,8 @@ Disassembly of section .text:
 1000bf16:	b004      	add	sp, #16
 1000bf18:	bd10      	pop	{r4, pc}
 1000bf1a:	46c0      	nop			@ (mov r8, r8)
-1000bf1c:	100348bc 	.word	0x100348bc
-1000bf20:	100348c4 	.word	0x100348c4
+1000bf1c:	100348cc 	.word	0x100348cc
+1000bf20:	100348d4 	.word	0x100348d4
 
 1000bf24 <icmp_time_exceeded>:
 1000bf24:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -24104,7 +24104,7 @@ Disassembly of section .text:
 1000c708:	f7f3 ffc0 	bl	1000068c <panic>
 1000c70c:	20031904 	.word	0x20031904
 1000c710:	20006540 	.word	0x20006540
-1000c714:	100348b8 	.word	0x100348b8
+1000c714:	100348c8 	.word	0x100348c8
 1000c718:	10030230 	.word	0x10030230
 1000c71c:	1003023c 	.word	0x1003023c
 
@@ -25169,7 +25169,7 @@ Disassembly of section .text:
 1000d076:	4240      	negs	r0, r0
 1000d078:	e7d2      	b.n	1000d020 <cyw43_arch_init+0x30>
 1000d07a:	46c0      	nop			@ (mov r8, r8)
-1000d07c:	100348cc 	.word	0x100348cc
+1000d07c:	100348dc 	.word	0x100348dc
 1000d080:	200018d0 	.word	0x200018d0
 
 1000d084 <ns_delay.constprop.0>:
@@ -25234,7 +25234,7 @@ Disassembly of section .text:
 1000d104:	dbe6      	blt.n	1000d0d4 <cyw43_spi_deinit+0x30>
 1000d106:	e7e9      	b.n	1000d0dc <cyw43_spi_deinit+0x38>
 1000d108:	0000084c 	.word	0x0000084c
-1000d10c:	100348d8 	.word	0x100348d8
+1000d10c:	100348e8 	.word	0x100348e8
 
 1000d110 <cyw43_spi_init>:
 1000d110:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -25360,7 +25360,7 @@ Disassembly of section .text:
 1000d212:	e7f5      	b.n	1000d200 <cyw43_spi_init+0xf0>
 1000d214:	20002384 	.word	0x20002384
 1000d218:	0000084c 	.word	0x0000084c
-1000d21c:	100348d8 	.word	0x100348d8
+1000d21c:	100348e8 	.word	0x100348e8
 1000d220:	4001c078 	.word	0x4001c078
 1000d224:	9fffffff 	.word	0x9fffffff
 1000d228:	4001d078 	.word	0x4001d078
@@ -28981,7 +28981,7 @@ Disassembly of section .text:
 1000f03e:	46b8      	mov	r8, r7
 1000f040:	bdf0      	pop	{r4, r5, r6, r7, pc}
 1000f042:	46c0      	nop			@ (mov r8, r8)
-1000f044:	1006d7c0 	.word	0x1006d7c0
+1000f044:	1006d7d0 	.word	0x1006d7d0
 
 1000f048 <cyw43_ll_bus_init>:
 1000f048:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -29376,7 +29376,7 @@ Disassembly of section .text:
 1000f3a8:	18104800 	.word	0x18104800
 1000f3ac:	18004010 	.word	0x18004010
 1000f3b0:	18004044 	.word	0x18004044
-1000f3b4:	100348ec 	.word	0x100348ec
+1000f3b4:	100348fc 	.word	0x100348fc
 1000f3b8:	00038385 	.word	0x00038385
 1000f3bc:	0000030e 	.word	0x0000030e
 1000f3c0:	00038693 	.word	0x00038693
@@ -29385,7 +29385,7 @@ Disassembly of section .text:
 1000f3cc:	00038692 	.word	0x00038692
 1000f3d0:	000386a8 	.word	0x000386a8
 1000f3d4:	000386c0 	.word	0x000386c0
-1000f3d8:	1006d484 	.word	0x1006d484
+1000f3d8:	1006d494 	.word	0x1006d494
 1000f3dc:	22ff      	movs	r2, #255	@ 0xff
 1000f3de:	0412      	lsls	r2, r2, #16
 1000f3e0:	4213      	tst	r3, r2
@@ -30017,7 +30017,7 @@ Disassembly of section .text:
 1000f970:	0001001f 	.word	0x0001001f
 1000f974:	0001000f 	.word	0x0001000f
 1000f978:	00008508 	.word	0x00008508
-1000f97c:	1006d7ac 	.word	0x1006d7ac
+1000f97c:	1006d7bc 	.word	0x1006d7bc
 1000f980:	00021006 	.word	0x00021006
 1000f984:	10030548 	.word	0x10030548
 1000f988:	10030554 	.word	0x10030554
@@ -31323,12 +31323,12 @@ Disassembly of section .text:
 10010484:	58eb      	ldr	r3, [r5, r3]
 10010486:	e729      	b.n	100102dc <cyw43_cb_process_async_event+0x2c>
 10010488:	00000854 	.word	0x00000854
-1001048c:	1006d820 	.word	0x1006d820
+1001048c:	1006d830 	.word	0x1006d830
 10010490:	00000858 	.word	0x00000858
 10010494:	0000085c 	.word	0x0000085c
 10010498:	00000e01 	.word	0x00000e01
 1001049c:	100306ac 	.word	0x100306ac
-100104a0:	1006d8e8 	.word	0x1006d8e8
+100104a0:	1006d8f8 	.word	0x1006d8f8
 100104a4:	10033718 	.word	0x10033718
 100104a8:	100306c0 	.word	0x100306c0
 100104ac:	0000086a 	.word	0x0000086a
@@ -31797,7 +31797,7 @@ Disassembly of section .text:
 100108ec:	20b2      	movs	r0, #178	@ 0xb2
 100108ee:	e7e2      	b.n	100108b6 <cyw43_btbus_init+0x6a>
 100108f0:	00001b3a 	.word	0x00001b3a
-100108f4:	1006da4c 	.word	0x1006da4c
+100108f4:	1006da5c 	.word	0x1006da5c
 
 100108f8 <cyw43_btbus_write>:
 100108f8:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -39732,7 +39732,7 @@ Disassembly of section .text:
 10014b80:	10014fa1 	.word	0x10014fa1
 10014b84:	2000ff5c 	.word	0x2000ff5c
 10014b88:	10012e41 	.word	0x10012e41
-10014b8c:	1006f588 	.word	0x1006f588
+10014b8c:	1006f598 	.word	0x1006f598
 10014b90:	2003187c 	.word	0x2003187c
 10014b94:	200318a4 	.word	0x200318a4
 10014b98:	200318d8 	.word	0x200318d8
@@ -41555,7 +41555,7 @@ Disassembly of section .text:
 10015b08:	2000ff74 	.word	0x2000ff74
 10015b0c:	2000ff64 	.word	0x2000ff64
 10015b10:	20031874 	.word	0x20031874
-10015b14:	1006f58c 	.word	0x1006f58c
+10015b14:	1006f59c 	.word	0x1006f59c
 10015b18:	200318dc 	.word	0x200318dc
 10015b1c:	f7ff f9b6 	bl	10014e8c <xTaskResumeAll>
 10015b20:	4643      	mov	r3, r8
@@ -49460,7 +49460,7 @@ Disassembly of section .text:
 10019a68:	fc632550 	.word	0xfc632550
 10019a6c:	fc632551 	.word	0xfc632551
 10019a70:	f8c64aa2 	.word	0xf8c64aa2
-10019a74:	1006f5d4 	.word	0x1006f5d4
+10019a74:	1006f5e4 	.word	0x1006f5e4
 
 10019a78 <uECC_set_rng>:
 10019a78:	4b01      	ldr	r3, [pc, #4]	@ (10019a80 <uECC_set_rng+0x8>)
@@ -50894,7 +50894,7 @@ Disassembly of section .text:
 1001a5b6:	4140      	adcs	r0, r0
 1001a5b8:	e6f6      	b.n	1001a3a8 <uECC_valid_public_key+0x238>
 1001a5ba:	46c0      	nop			@ (mov r8, r8)
-1001a5bc:	1006f5b4 	.word	0x1006f5b4
+1001a5bc:	1006f5c4 	.word	0x1006f5c4
 
 1001a5c0 <rijndaelSetupEncrypt>:
 1001a5c0:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -51467,7 +51467,7 @@ Disassembly of section .text:
 1001aa2e:	50ab      	str	r3, [r5, r2]
 1001aa30:	389a      	subs	r0, #154	@ 0x9a
 1001aa32:	e001      	b.n	1001aa38 <rijndaelSetupEncrypt+0x478>
-1001aa34:	1006f614 	.word	0x1006f614
+1001aa34:	1006f624 	.word	0x1006f624
 1001aa38:	b003      	add	sp, #12
 1001aa3a:	bcf0      	pop	{r4, r5, r6, r7}
 1001aa3c:	46bb      	mov	fp, r7
@@ -52056,10 +52056,10 @@ Disassembly of section .text:
 1001aec6:	4077      	eors	r7, r6
 1001aec8:	e008      	b.n	1001aedc <rijndaelEncrypt+0x494>
 1001aeca:	46c0      	nop			@ (mov r8, r8)
-1001aecc:	10070614 	.word	0x10070614
-1001aed0:	1006fa14 	.word	0x1006fa14
-1001aed4:	10070214 	.word	0x10070214
-1001aed8:	1006fe14 	.word	0x1006fe14
+1001aecc:	10070624 	.word	0x10070624
+1001aed0:	1006fa24 	.word	0x1006fa24
+1001aed4:	10070224 	.word	0x10070224
+1001aed8:	1006fe24 	.word	0x1006fe24
 1001aedc:	9e02      	ldr	r6, [sp, #8]
 1001aede:	0a36      	lsrs	r6, r6, #8
 1001aee0:	401e      	ands	r6, r3
@@ -52894,7 +52894,7 @@ Disassembly of section .text:
 1001b55a:	46a9      	mov	r9, r5
 1001b55c:	46a0      	mov	r8, r4
 1001b55e:	bdf0      	pop	{r4, r5, r6, r7, pc}
-1001b560:	1006f614 	.word	0x1006f614
+1001b560:	1006f624 	.word	0x1006f624
 
 1001b564 <btstack_tlv_flash_bank_write>:
 1001b564:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -54193,7 +54193,7 @@ Disassembly of section .text:
 1001c014:	100309c8 	.word	0x100309c8
 1001c018:	10030aa0 	.word	0x10030aa0
 1001c01c:	00000256 	.word	0x00000256
-1001c020:	10070a14 	.word	0x10070a14
+1001c020:	10070a24 	.word	0x10070a24
 1001c024:	00006361 	.word	0x00006361
 1001c028:	10030a40 	.word	0x10030a40
 1001c02c:	10030948 	.word	0x10030948
@@ -54670,14 +54670,14 @@ Disassembly of section .text:
 1001c40a:	e646      	b.n	1001c09a <btstack_crypto_run.part.0+0x1a>
 1001c40c:	20002330 	.word	0x20002330
 1001c410:	20031919 	.word	0x20031919
-1001c414:	10070a20 	.word	0x10070a20
-1001c418:	10070a44 	.word	0x10070a44
-1001c41c:	10070a68 	.word	0x10070a68
+1001c414:	10070a30 	.word	0x10070a30
+1001c418:	10070a54 	.word	0x10070a54
+1001c41c:	10070a78 	.word	0x10070a78
 1001c420:	20031915 	.word	0x20031915
 1001c424:	10030ab8 	.word	0x10030ab8
 1001c428:	10030b34 	.word	0x10030b34
 1001c42c:	20031916 	.word	0x20031916
-1001c430:	10070fd0 	.word	0x10070fd0
+1001c430:	10070fe0 	.word	0x10070fe0
 1001c434:	20002290 	.word	0x20002290
 1001c438:	10030b64 	.word	0x10030b64
 1001c43c:	00000287 	.word	0x00000287
@@ -55647,7 +55647,7 @@ Disassembly of section .text:
 1001cc38:	10030b18 	.word	0x10030b18
 1001cc3c:	10030b4c 	.word	0x10030b4c
 1001cc40:	000003f9 	.word	0x000003f9
-1001cc44:	10070fd0 	.word	0x10070fd0
+1001cc44:	10070fe0 	.word	0x10070fe0
 1001cc48:	4798      	blx	r3
 1001cc4a:	8aa3      	ldrh	r3, [r4, #20]
 1001cc4c:	9a13      	ldr	r2, [sp, #76]	@ 0x4c
@@ -59580,7 +59580,7 @@ Disassembly of section .text:
 1001ec90:	00001405 	.word	0x00001405
 1001ec94:	00000c14 	.word	0x00000c14
 1001ec98:	ffffefff 	.word	0xffffefff
-1001ec9c:	10070a78 	.word	0x10070a78
+1001ec9c:	10070a88 	.word	0x10070a88
 1001eca0:	10030cf8 	.word	0x10030cf8
 1001eca4:	10030f30 	.word	0x10030f30
 1001eca8:	00000ba2 	.word	0x00000ba2
@@ -59607,7 +59607,7 @@ Disassembly of section .text:
 1001ecfc:	00000c7a 	.word	0x00000c7a
 1001ed00:	100310c8 	.word	0x100310c8
 1001ed04:	10031168 	.word	0x10031168
-1001ed08:	10070d94 	.word	0x10070d94
+1001ed08:	10070da4 	.word	0x10070da4
 1001ed0c:	00000b6f 	.word	0x00000b6f
 1001ed10:	00000706 	.word	0x00000706
 1001ed14:	0000070a 	.word	0x0000070a
@@ -61390,7 +61390,7 @@ Disassembly of section .text:
 1001fc78:	00000783 	.word	0x00000783
 1001fc7c:	00001889 	.word	0x00001889
 1001fc80:	100313a4 	.word	0x100313a4
-1001fc84:	100710b8 	.word	0x100710b8
+1001fc84:	100710c8 	.word	0x100710c8
 1001fc88:	1003140c 	.word	0x1003140c
 1001fc8c:	10031434 	.word	0x10031434
 1001fc90:	000018c5 	.word	0x000018c5
@@ -61399,8 +61399,8 @@ Disassembly of section .text:
 1001fc9c:	100313e4 	.word	0x100313e4
 1001fca0:	000018b0 	.word	0x000018b0
 1001fca4:	1001fcb1 	.word	0x1001fcb1
-1001fca8:	10071010 	.word	0x10071010
-1001fcac:	10071020 	.word	0x10071020
+1001fca8:	10071020 	.word	0x10071020
+1001fcac:	10071030 	.word	0x10071030
 
 1001fcb0 <hci_halting_timeout_handler>:
 1001fcb0:	213f      	movs	r1, #63	@ 0x3f
@@ -61739,7 +61739,7 @@ Disassembly of section .text:
 1001ff84:	000006ef 	.word	0x000006ef
 1001ff88:	000006f5 	.word	0x000006f5
 1001ff8c:	0000071d 	.word	0x0000071d
-1001ff90:	10070a9c 	.word	0x10070a9c
+1001ff90:	10070aac 	.word	0x10070aac
 1001ff94:	10030cf8 	.word	0x10030cf8
 1001ff98:	100315c4 	.word	0x100315c4
 1001ff9c:	000018f2 	.word	0x000018f2
@@ -61748,7 +61748,7 @@ Disassembly of section .text:
 1001ffa8:	0000075e 	.word	0x0000075e
 1001ffac:	000006fc 	.word	0x000006fc
 1001ffb0:	000006fe 	.word	0x000006fe
-1001ffb4:	10070fe0 	.word	0x10070fe0
+1001ffb4:	10070ff0 	.word	0x10070ff0
 1001ffb8:	0000077a 	.word	0x0000077a
 1001ffbc:	00000704 	.word	0x00000704
 1001ffc0:	00000702 	.word	0x00000702
@@ -61756,7 +61756,7 @@ Disassembly of section .text:
 1001ffc8:	10031568 	.word	0x10031568
 1001ffcc:	10031588 	.word	0x10031588
 1001ffd0:	000018db 	.word	0x000018db
-1001ffd4:	100710b8 	.word	0x100710b8
+1001ffd4:	100710c8 	.word	0x100710c8
 1001ffd8:	0000195f 	.word	0x0000195f
 1001ffdc:	10031634 	.word	0x10031634
 1001ffe0:	4bdb      	ldr	r3, [pc, #876]	@ (10020350 <hci_run+0x684>)
@@ -62183,14 +62183,14 @@ Disassembly of section .text:
 10020384:	00000786 	.word	0x00000786
 10020388:	1003153c 	.word	0x1003153c
 1002038c:	000007a4 	.word	0x000007a4
-10020390:	10071078 	.word	0x10071078
-10020394:	10070f58 	.word	0x10070f58
-10020398:	10071070 	.word	0x10071070
-1002039c:	10071050 	.word	0x10071050
+10020390:	10071088 	.word	0x10071088
+10020394:	10070f68 	.word	0x10070f68
+10020398:	10071080 	.word	0x10071080
+1002039c:	10071060 	.word	0x10071060
 100203a0:	fffffdff 	.word	0xfffffdff
 100203a4:	007ffc07 	.word	0x007ffc07
-100203a8:	10071080 	.word	0x10071080
-100203ac:	100710a8 	.word	0x100710a8
+100203a8:	10071090 	.word	0x10071090
+100203ac:	100710b8 	.word	0x100710b8
 100203b0:	000007d2 	.word	0x000007d2
 100203b4:	10031480 	.word	0x10031480
 100203b8:	000007e5 	.word	0x000007e5
@@ -62603,39 +62603,39 @@ Disassembly of section .text:
 1002073c:	0000070a 	.word	0x0000070a
 10020740:	000007cd 	.word	0x000007cd
 10020744:	000007ce 	.word	0x000007ce
-10020748:	10070ff8 	.word	0x10070ff8
+10020748:	10071008 	.word	0x10071008
 1002074c:	0000071c 	.word	0x0000071c
 10020750:	10020941 	.word	0x10020941
 10020754:	00000714 	.word	0x00000714
-10020758:	10071090 	.word	0x10071090
-1002075c:	100710b0 	.word	0x100710b0
+10020758:	100710a0 	.word	0x100710a0
+1002075c:	100710c0 	.word	0x100710c0
 10020760:	3fffffff 	.word	0x3fffffff
-10020764:	100710a0 	.word	0x100710a0
-10020768:	10071060 	.word	0x10071060
-1002076c:	10071098 	.word	0x10071098
-10020770:	10071068 	.word	0x10071068
+10020764:	100710b0 	.word	0x100710b0
+10020768:	10071070 	.word	0x10071070
+1002076c:	100710a8 	.word	0x100710a8
+10020770:	10071078 	.word	0x10071078
 10020774:	000006f5 	.word	0x000006f5
-10020778:	100710b8 	.word	0x100710b8
+10020778:	100710c8 	.word	0x100710c8
 1002077c:	10030cf8 	.word	0x10030cf8
 10020780:	00001eea 	.word	0x00001eea
 10020784:	1003160c 	.word	0x1003160c
 10020788:	0000075f 	.word	0x0000075f
 1002078c:	00000792 	.word	0x00000792
 10020790:	0000076e 	.word	0x0000076e
-10020794:	10071008 	.word	0x10071008
+10020794:	10071018 	.word	0x10071018
 10020798:	0000076c 	.word	0x0000076c
 1002079c:	0000077a 	.word	0x0000077a
 100207a0:	00000776 	.word	0x00000776
 100207a4:	00000774 	.word	0x00000774
 100207a8:	00000772 	.word	0x00000772
-100207ac:	10070f50 	.word	0x10070f50
+100207ac:	10070f60 	.word	0x10070f60
 100207b0:	1fffffff 	.word	0x1fffffff
-100207b4:	10071048 	.word	0x10071048
-100207b8:	10071088 	.word	0x10071088
-100207bc:	10070fa0 	.word	0x10070fa0
+100207b4:	10071058 	.word	0x10071058
+100207b8:	10071098 	.word	0x10071098
+100207bc:	10070fb0 	.word	0x10070fb0
 100207c0:	100314b8 	.word	0x100314b8
 100207c4:	00000822 	.word	0x00000822
-100207c8:	10070f70 	.word	0x10070f70
+100207c8:	10070f80 	.word	0x10070f80
 100207cc:	2000      	movs	r0, #0
 100207ce:	e5fd      	b.n	100203cc <hci_run+0x700>
 100207d0:	4b48      	ldr	r3, [pc, #288]	@ (100208f4 <hci_run+0xc28>)
@@ -62774,21 +62774,21 @@ Disassembly of section .text:
 100208f8:	00000704 	.word	0x00000704
 100208fc:	0000070e 	.word	0x0000070e
 10020900:	00000712 	.word	0x00000712
-10020904:	10070f48 	.word	0x10070f48
-10020908:	10070fa8 	.word	0x10070fa8
+10020904:	10070f58 	.word	0x10070f58
+10020908:	10070fb8 	.word	0x10070fb8
 1002090c:	000006fe 	.word	0x000006fe
-10020910:	10070fb0 	.word	0x10070fb0
+10020910:	10070fc0 	.word	0x10070fc0
 10020914:	0000071d 	.word	0x0000071d
 10020918:	100314d0 	.word	0x100314d0
 1002091c:	00000852 	.word	0x00000852
 10020920:	fffffdff 	.word	0xfffffdff
-10020924:	100710b8 	.word	0x100710b8
+10020924:	100710c8 	.word	0x100710c8
 10020928:	0000070b 	.word	0x0000070b
 1002092c:	00000709 	.word	0x00000709
 10020930:	0000070a 	.word	0x0000070a
-10020934:	10070f68 	.word	0x10070f68
-10020938:	10070fd8 	.word	0x10070fd8
-1002093c:	10071058 	.word	0x10071058
+10020934:	10070f78 	.word	0x10070f78
+10020938:	10070fe8 	.word	0x10070fe8
+1002093c:	10071068 	.word	0x10071068
 
 10020940 <hci_initialization_timeout_handler>:
 10020940:	b530      	push	{r4, r5, lr}
@@ -62900,14 +62900,14 @@ Disassembly of section .text:
 10020a26:	e7d5      	b.n	100209d4 <hci_initialization_timeout_handler+0x94>
 10020a28:	200056c8 	.word	0x200056c8
 10020a2c:	0000071d 	.word	0x0000071d
-10020a30:	10070b74 	.word	0x10070b74
+10020a30:	10070b84 	.word	0x10070b84
 10020a34:	10030cf8 	.word	0x10030cf8
 10020a38:	00000776 	.word	0x00000776
 10020a3c:	10031694 	.word	0x10031694
 10020a40:	100316cc 	.word	0x100316cc
 10020a44:	0000077e 	.word	0x0000077e
 10020a48:	000006f5 	.word	0x000006f5
-10020a4c:	100710a8 	.word	0x100710a8
+10020a4c:	100710b8 	.word	0x100710b8
 10020a50:	1003167c 	.word	0x1003167c
 10020a54:	100316f4 	.word	0x100316f4
 10020a58:	00000786 	.word	0x00000786
@@ -63300,12 +63300,12 @@ Disassembly of section .text:
 10020d90:	000007cb 	.word	0x000007cb
 10020d94:	000007c5 	.word	0x000007c5
 10020d98:	000007c4 	.word	0x000007c4
-10020d9c:	10071020 	.word	0x10071020
+10020d9c:	10071030 	.word	0x10071030
 10020da0:	000007bd 	.word	0x000007bd
 10020da4:	00000789 	.word	0x00000789
 10020da8:	00000785 	.word	0x00000785
-10020dac:	10071010 	.word	0x10071010
-10020db0:	10071000 	.word	0x10071000
+10020dac:	10071020 	.word	0x10071020
+10020db0:	10071010 	.word	0x10071010
 10020db4:	fffffeff 	.word	0xfffffeff
 10020db8:	0000077c 	.word	0x0000077c
 10020dbc:	a818      	add	r0, sp, #96	@ 0x60
@@ -63728,35 +63728,35 @@ Disassembly of section .text:
 10021154:	000006ef 	.word	0x000006ef
 10021158:	000006f5 	.word	0x000006f5
 1002115c:	000007a4 	.word	0x000007a4
-10021160:	10071040 	.word	0x10071040
+10021160:	10071050 	.word	0x10071050
 10021164:	00000789 	.word	0x00000789
 10021168:	0000078e 	.word	0x0000078e
 1002116c:	0000078c 	.word	0x0000078c
 10021170:	0000075f 	.word	0x0000075f
-10021174:	10071018 	.word	0x10071018
+10021174:	10071028 	.word	0x10071028
 10021178:	000007bd 	.word	0x000007bd
 1002117c:	000007e1 	.word	0x000007e1
-10021180:	10070bac 	.word	0x10070bac
+10021180:	10070bbc 	.word	0x10070bbc
 10021184:	000007f4 	.word	0x000007f4
-10021188:	10070f90 	.word	0x10070f90
-1002118c:	10070f98 	.word	0x10070f98
+10021188:	10070fa0 	.word	0x10070fa0
+1002118c:	10070fa8 	.word	0x10070fa8
 10021190:	000007e4 	.word	0x000007e4
 10021194:	000007ec 	.word	0x000007ec
-10021198:	10070f88 	.word	0x10070f88
-1002119c:	10070f80 	.word	0x10070f80
-100211a0:	10070f78 	.word	0x10070f78
+10021198:	10070f98 	.word	0x10070f98
+1002119c:	10070f90 	.word	0x10070f90
+100211a0:	10070f88 	.word	0x10070f88
 100211a4:	000007c4 	.word	0x000007c4
 100211a8:	000007b6 	.word	0x000007b6
 100211ac:	000007ba 	.word	0x000007ba
 100211b0:	000007bc 	.word	0x000007bc
-100211b4:	10071038 	.word	0x10071038
+100211b4:	10071048 	.word	0x10071048
 100211b8:	000007be 	.word	0x000007be
 100211bc:	000007bb 	.word	0x000007bb
 100211c0:	000007ac 	.word	0x000007ac
-100211c4:	10071030 	.word	0x10071030
+100211c4:	10071040 	.word	0x10071040
 100211c8:	000007b4 	.word	0x000007b4
-100211cc:	10071028 	.word	0x10071028
-100211d0:	10070ff0 	.word	0x10070ff0
+100211cc:	10071038 	.word	0x10071038
+100211d0:	10071000 	.word	0x10071000
 100211d4:	2305      	movs	r3, #5
 100211d6:	002a      	movs	r2, r5
 100211d8:	af14      	add	r7, sp, #80	@ 0x50
@@ -63920,20 +63920,20 @@ Disassembly of section .text:
 10021332:	2001      	movs	r0, #1
 10021334:	e4c9      	b.n	10020cca <hci_run_general_gap_le+0x262>
 10021336:	46c0      	nop			@ (mov r8, r8)
-10021338:	10070fe8 	.word	0x10070fe8
+10021338:	10070ff8 	.word	0x10070ff8
 1002133c:	000007e1 	.word	0x000007e1
 10021340:	00000787 	.word	0x00000787
-10021344:	10071010 	.word	0x10071010
+10021344:	10071020 	.word	0x10071020
 10021348:	00000792 	.word	0x00000792
 1002134c:	0000076e 	.word	0x0000076e
-10021350:	10071008 	.word	0x10071008
+10021350:	10071018 	.word	0x10071018
 10021354:	0000076c 	.word	0x0000076c
 10021358:	0000077a 	.word	0x0000077a
 1002135c:	00000776 	.word	0x00000776
 10021360:	00000774 	.word	0x00000774
 10021364:	00000772 	.word	0x00000772
 10021368:	000007ec 	.word	0x000007ec
-1002136c:	10070f60 	.word	0x10070f60
+1002136c:	10070f70 	.word	0x10070f70
 
 10021370 <packet_handler>:
 10021370:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -64283,14 +64283,14 @@ Disassembly of section .text:
 1002165c:	f7fc fe7e 	bl	1001e35c <hci_shutdown_connection>
 10021660:	e79e      	b.n	100215a0 <packet_handler+0x230>
 10021662:	46c0      	nop			@ (mov r8, r8)
-10021664:	10070bc0 	.word	0x10070bc0
+10021664:	10070bd0 	.word	0x10070bd0
 10021668:	10030cf8 	.word	0x10030cf8
 1002166c:	10031740 	.word	0x10031740
 10021670:	000014d0 	.word	0x000014d0
 10021674:	200056c8 	.word	0x200056c8
 10021678:	10031cb0 	.word	0x10031cb0
 1002167c:	000004ea 	.word	0x000004ea
-10021680:	10070bfc 	.word	0x10070bfc
+10021680:	10070c0c 	.word	0x10070c0c
 10021684:	0000075e 	.word	0x0000075e
 10021688:	000006fb 	.word	0x000006fb
 1002168c:	10031c70 	.word	0x10031c70
@@ -64698,7 +64698,7 @@ Disassembly of section .text:
 10021a04:	000006ef 	.word	0x000006ef
 10021a08:	0000071c 	.word	0x0000071c
 10021a0c:	0000071d 	.word	0x0000071d
-10021a10:	10070ca4 	.word	0x10070ca4
+10021a10:	10070cb4 	.word	0x10070cb4
 10021a14:	10030cf8 	.word	0x10030cf8
 10021a18:	10031b1c 	.word	0x10031b1c
 10021a1c:	00000505 	.word	0x00000505
@@ -65109,7 +65109,7 @@ Disassembly of section .text:
 10021db0:	000006a7 	.word	0x000006a7
 10021db4:	00000509 	.word	0x00000509
 10021db8:	10031b60 	.word	0x10031b60
-10021dbc:	100710a8 	.word	0x100710a8
+10021dbc:	100710b8 	.word	0x100710b8
 10021dc0:	000010df 	.word	0x000010df
 10021dc4:	10031c1c 	.word	0x10031c1c
 10021dc8:	00000532 	.word	0x00000532
@@ -65903,7 +65903,7 @@ Disassembly of section .text:
 100224e4:	10030cf8 	.word	0x10030cf8
 100224e8:	10031cec 	.word	0x10031cec
 100224ec:	000017fb 	.word	0x000017fb
-100224f0:	10070d7c 	.word	0x10070d7c
+100224f0:	10070d8c 	.word	0x10070d8c
 100224f4:	1003135c 	.word	0x1003135c
 100224f8:	000022a3 	.word	0x000022a3
 100224fc:	00001713 	.word	0x00001713
@@ -66862,7 +66862,7 @@ Disassembly of section .text:
 10022d14:	46bb      	mov	fp, r7
 10022d16:	e6a5      	b.n	10022a64 <hci_cmd_create_from_template+0x6c>
 10022d18:	0000ffff 	.word	0x0000ffff
-10022d1c:	10070dbc 	.word	0x10070dbc
+10022d1c:	10070dcc 	.word	0x10070dcc
 
 10022d20 <hci_dump_packet>:
 10022d20:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
@@ -67138,7 +67138,7 @@ Disassembly of section .text:
 10022f48:	e75c      	b.n	10022e04 <hci_event_create_from_template_and_arglist+0x34>
 10022f4a:	e76a      	b.n	10022e22 <hci_event_create_from_template_and_arglist+0x52>
 10022f4c:	0000ffff 	.word	0x0000ffff
-10022f50:	100710c0 	.word	0x100710c0
+10022f50:	100710d0 	.word	0x100710d0
 
 10022f54 <hci_event_create_from_template_and_arguments>:
 10022f54:	b40c      	push	{r2, r3}
@@ -68205,7 +68205,7 @@ Disassembly of section .text:
 1002387c:	200064f0 	.word	0x200064f0
 10023880:	200064f8 	.word	0x200064f8
 10023884:	20006488 	.word	0x20006488
-10023888:	10071190 	.word	0x10071190
+10023888:	100711a0 	.word	0x100711a0
 1002388c:	000006fc 	.word	0x000006fc
 10023890:	20031926 	.word	0x20031926
 10023894:	00000704 	.word	0x00000704
@@ -68982,12 +68982,12 @@ Disassembly of section .text:
 10023f60:	10032194 	.word	0x10032194
 10023f64:	00001144 	.word	0x00001144
 10023f68:	1003243c 	.word	0x1003243c
-10023f6c:	100711bc 	.word	0x100711bc
+10023f6c:	100711cc 	.word	0x100711cc
 10023f70:	200064f4 	.word	0x200064f4
 10023f74:	000014a7 	.word	0x000014a7
 10023f78:	1003252c 	.word	0x1003252c
 10023f7c:	20031925 	.word	0x20031925
-10023f80:	10071218 	.word	0x10071218
+10023f80:	10071228 	.word	0x10071228
 10023f84:	1003238c 	.word	0x1003238c
 10023f88:	000009f2 	.word	0x000009f2
 10023f8c:	100323b8 	.word	0x100323b8
@@ -70029,7 +70029,7 @@ Disassembly of section .text:
 100248da:	240c      	movs	r4, #12
 100248dc:	e7a8      	b.n	10024830 <l2cap_create_signaling_packet+0xc8>
 100248de:	46c0      	nop			@ (mov r8, r8)
-100248e0:	10071224 	.word	0x10071224
+100248e0:	10071234 	.word	0x10071234
 100248e4:	0000ffff 	.word	0x0000ffff
 100248e8:	10032658 	.word	0x10032658
 
@@ -70256,7 +70256,7 @@ Disassembly of section .text:
 10024aa4 <pico_flash_bank_instance>:
 10024aa4:	4800      	ldr	r0, [pc, #0]	@ (10024aa8 <pico_flash_bank_instance+0x4>)
 10024aa6:	4770      	bx	lr
-10024aa8:	1007128c 	.word	0x1007128c
+10024aa8:	1007129c 	.word	0x1007129c
 
 10024aac <btstack_run_loop_async_context_execute>:
 10024aac:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
@@ -70296,7 +70296,7 @@ Disassembly of section .text:
 10024af0:	bdf8      	pop	{r3, r4, r5, r6, r7, pc}
 10024af2:	46c0      	nop			@ (mov r8, r8)
 10024af4:	2003192d 	.word	0x2003192d
-10024af8:	10034118 	.word	0x10034118
+10024af8:	10034128 	.word	0x10034128
 10024afc:	2000227c 	.word	0x2000227c
 
 10024b00 <btstack_run_loop_async_context_trigger_exit>:
@@ -70656,7 +70656,7 @@ Disassembly of section .text:
 10024df4:	4801      	ldr	r0, [pc, #4]	@ (10024dfc <btstack_run_loop_async_context_get_instance+0xc>)
 10024df6:	4770      	bx	lr
 10024df8:	2000227c 	.word	0x2000227c
-10024dfc:	100712a0 	.word	0x100712a0
+10024dfc:	100712b0 	.word	0x100712b0
 
 10024e00 <btstack_run_loop_async_context_deinit>:
 10024e00:	b510      	push	{r4, lr}
@@ -70810,7 +70810,7 @@ Disassembly of section .text:
 10024f4c <hci_transport_cyw43_instance>:
 10024f4c:	4800      	ldr	r0, [pc, #0]	@ (10024f50 <hci_transport_cyw43_instance+0x4>)
 10024f4e:	4770      	bx	lr
-10024f50:	100712d8 	.word	0x100712d8
+10024f50:	100712e8 	.word	0x100712e8
 
 10024f54 <cyw43_bluetooth_hci_process>:
 10024f54:	4b04      	ldr	r3, [pc, #16]	@ (10024f68 <cyw43_bluetooth_hci_process+0x14>)
@@ -70840,7 +70840,7 @@ Disassembly of section .text:
 10024f84 <btstack_chipset_cyw43_instance>:
 10024f84:	4800      	ldr	r0, [pc, #0]	@ (10024f88 <btstack_chipset_cyw43_instance+0x4>)
 10024f86:	4770      	bx	lr
-10024f88:	10071300 	.word	0x10071300
+10024f88:	10071310 	.word	0x10071310
 
 10024f8c <att_iterator_fetch_next>:
 10024f8c:	b510      	push	{r4, lr}
@@ -71752,13 +71752,13 @@ Disassembly of section .text:
 10025718:	f7f8 f8d8 	bl	1001d8cc <little_endian_store_16>
 1002571c:	2601      	movs	r6, #1
 1002571e:	e105      	b.n	1002592c <att_handle_request+0x56c>
-10025720:	10071314 	.word	0x10071314
+10025720:	10071324 	.word	0x10071324
 10025724:	100326c8 	.word	0x100326c8
 10025728:	10032784 	.word	0x10032784
 1002572c:	100327bc 	.word	0x100327bc
 10025730:	0000023b 	.word	0x0000023b
 10025734:	2000212c 	.word	0x2000212c
-10025738:	10071460 	.word	0x10071460
+10025738:	10071470 	.word	0x10071470
 1002573c:	10032894 	.word	0x10032894
 10025740:	00000301 	.word	0x00000301
 10025744:	100328bc 	.word	0x100328bc
@@ -72174,7 +72174,7 @@ Disassembly of section .text:
 10025ac8:	0000027f 	.word	0x0000027f
 10025acc:	100328f4 	.word	0x100328f4
 10025ad0:	000003fa 	.word	0x000003fa
-10025ad4:	10071460 	.word	0x10071460
+10025ad4:	10071470 	.word	0x10071470
 10025ad8:	20002130 	.word	0x20002130
 10025adc:	2210      	movs	r2, #16
 10025ade:	68f0      	ldr	r0, [r6, #12]
@@ -72592,7 +72592,7 @@ Disassembly of section .text:
 10025e54:	9308      	str	r3, [sp, #32]
 10025e56:	e50a      	b.n	1002586e <att_handle_request+0x4ae>
 10025e58:	2000212c 	.word	0x2000212c
-10025e5c:	10071460 	.word	0x10071460
+10025e5c:	10071470 	.word	0x10071470
 10025e60:	ffffd800 	.word	0xffffd800
 10025e64:	2510      	movs	r5, #16
 10025e66:	2410      	movs	r4, #16
@@ -72953,7 +72953,7 @@ Disassembly of section .text:
 10026162:	2304      	movs	r3, #4
 10026164:	f7ff f983 	bl	1002546e <att_handle_request+0xae>
 10026168:	10032834 	.word	0x10032834
-1002616c:	10071460 	.word	0x10071460
+1002616c:	10071470 	.word	0x10071470
 10026170:	00000269 	.word	0x00000269
 10026174:	1003280c 	.word	0x1003280c
 10026178:	00000259 	.word	0x00000259
@@ -73392,9 +73392,9 @@ Disassembly of section .text:
 10026534:	200318f2 	.word	0x200318f2
 10026538:	200318f4 	.word	0x200318f4
 1002653c:	200318f6 	.word	0x200318f6
-10026540:	10071460 	.word	0x10071460
+10026540:	10071470 	.word	0x10071470
 10026544:	ffffd800 	.word	0xffffd800
-10026548:	1007146e 	.word	0x1007146e
+10026548:	1007147e 	.word	0x1007147e
 1002654c:	0021      	movs	r1, r4
 1002654e:	4658      	mov	r0, fp
 10026550:	9a08      	ldr	r2, [sp, #32]
@@ -73810,7 +73810,7 @@ Disassembly of section .text:
 100268d4:	9301      	str	r3, [sp, #4]
 100268d6:	e74e      	b.n	10026776 <gatt_server_get_handle_range_for_service_with_uuid16+0x32>
 100268d8:	2000212c 	.word	0x2000212c
-100268dc:	10071460 	.word	0x10071460
+100268dc:	10071470 	.word	0x10071470
 100268e0:	ffffd800 	.word	0xffffd800
 
 100268e4 <gatt_server_get_value_handle_for_characteristic_with_uuid16>:
@@ -73910,7 +73910,7 @@ Disassembly of section .text:
 100269ae:	f7f6 ff79 	bl	1001d8a4 <little_endian_read_16>
 100269b2:	e7f6      	b.n	100269a2 <gatt_server_get_value_handle_for_characteristic_with_uuid16+0xbe>
 100269b4:	2000212c 	.word	0x2000212c
-100269b8:	10071460 	.word	0x10071460
+100269b8:	10071470 	.word	0x10071470
 
 100269bc <gatt_server_get_descriptor_handle_for_characteristic_with_uuid16>:
 100269bc:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -74173,7 +74173,7 @@ Disassembly of section .text:
 10026be2:	f7f6 fe5f 	bl	1001d8a4 <little_endian_read_16>
 10026be6:	e7f6      	b.n	10026bd6 <gatt_server_get_descriptor_handle_for_characteristic_with_uuid16+0x21a>
 10026be8:	2000212c 	.word	0x2000212c
-10026bec:	10071460 	.word	0x10071460
+10026bec:	10071470 	.word	0x10071470
 10026bf0:	ffffd800 	.word	0xffffd800
 10026bf4:	00002803 	.word	0x00002803
 
@@ -74336,7 +74336,7 @@ Disassembly of section .text:
 10026d40:	2000212c 	.word	0x2000212c
 10026d44:	0000ffff 	.word	0x0000ffff
 10026d48:	00002803 	.word	0x00002803
-10026d4c:	10071460 	.word	0x10071460
+10026d4c:	10071470 	.word	0x10071470
 10026d50:	20002130 	.word	0x20002130
 10026d54:	00002b2a 	.word	0x00002b2a
 
@@ -76257,7 +76257,7 @@ Disassembly of section .text:
 10027d7c:	f7ff f930 	bl	10026fe0 <att_dispatch_server_request_can_send_now_event>
 10027d80:	e64b      	b.n	10027a1a <att_server_event_packet_handler+0x16>
 10027d82:	46c0      	nop			@ (mov r8, r8)
-10027d84:	10071470 	.word	0x10071470
+10027d84:	10071480 	.word	0x10071480
 10027d88:	00000754 	.word	0x00000754
 10027d8c:	2000211c 	.word	0x2000211c
 10027d90:	200111cc 	.word	0x200111cc
@@ -79063,7 +79063,7 @@ Disassembly of section .text:
 10029618:	20031935 	.word	0x20031935
 1002961c:	10032f40 	.word	0x10032f40
 10029620:	10033064 	.word	0x10033064
-10029624:	100717c8 	.word	0x100717c8
+10029624:	100717d8 	.word	0x100717d8
 10029628:	100330d4 	.word	0x100330d4
 1002962c:	000003a7 	.word	0x000003a7
 10029630:	1003311c 	.word	0x1003311c
@@ -79073,7 +79073,7 @@ Disassembly of section .text:
 10029640:	00000383 	.word	0x00000383
 10029644:	2001150b 	.word	0x2001150b
 10029648:	1003309c 	.word	0x1003309c
-1002964c:	100717ac 	.word	0x100717ac
+1002964c:	100717bc 	.word	0x100717bc
 10029650:	0000038e 	.word	0x0000038e
 10029654:	100330a0 	.word	0x100330a0
 10029658:	10033140 	.word	0x10033140
@@ -79577,7 +79577,7 @@ Disassembly of section .text:
 10029ae2:	f7ff fea7 	bl	10029834 <sm_trigger_user_response_basic.constprop.0>
 10029ae6:	e7ef      	b.n	10029ac8 <sm_trigger_user_response+0x28>
 10029ae8:	200114f4 	.word	0x200114f4
-10029aec:	100714dc 	.word	0x100714dc
+10029aec:	100714ec 	.word	0x100714ec
 
 10029af0 <sm_reencryption_started.part.0>:
 10029af0:	2335      	movs	r3, #53	@ 0x35
@@ -81061,7 +81061,7 @@ Disassembly of section .text:
 1002a884:	00000627 	.word	0x00000627
 1002a888:	100333c4 	.word	0x100333c4
 1002a88c:	0000062e 	.word	0x0000062e
-1002a890:	10071188 	.word	0x10071188
+1002a890:	10071198 	.word	0x10071198
 1002a894:	000012d3 	.word	0x000012d3
 1002a898:	200113f8 	.word	0x200113f8
 1002a89c:	10033434 	.word	0x10033434
@@ -81358,7 +81358,7 @@ Disassembly of section .text:
 1002ab2c:	2001131c 	.word	0x2001131c
 1002ab30:	100334cc 	.word	0x100334cc
 1002ab34:	000006c7 	.word	0x000006c7
-1002ab38:	100714f0 	.word	0x100714f0
+1002ab38:	10071500 	.word	0x10071500
 1002ab3c:	20011494 	.word	0x20011494
 1002ab40:	20011498 	.word	0x20011498
 1002ab44:	100334dc 	.word	0x100334dc
@@ -82351,7 +82351,7 @@ Disassembly of section .text:
 1002b464:	200112ec 	.word	0x200112ec
 1002b468:	100337a4 	.word	0x100337a4
 1002b46c:	0000097d 	.word	0x0000097d
-1002b470:	10070fb8 	.word	0x10070fb8
+1002b470:	10070fc8 	.word	0x10070fc8
 1002b474:	00000933 	.word	0x00000933
 1002b478:	10033758 	.word	0x10033758
 1002b47c:	100331b8 	.word	0x100331b8
@@ -82769,7 +82769,7 @@ Disassembly of section .text:
 1002b848:	200114f4 	.word	0x200114f4
 1002b84c:	10033870 	.word	0x10033870
 1002b850:	00000b69 	.word	0x00000b69
-1002b854:	10071540 	.word	0x10071540
+1002b854:	10071550 	.word	0x10071550
 1002b858:	20011354 	.word	0x20011354
 1002b85c:	2001131c 	.word	0x2001131c
 1002b860:	00000797 	.word	0x00000797
@@ -83190,12 +83190,12 @@ Disassembly of section .text:
 1002bc38:	20011334 	.word	0x20011334
 1002bc3c:	10033914 	.word	0x10033914
 1002bc40:	00000b9d 	.word	0x00000b9d
-1002bc44:	10070fc8 	.word	0x10070fc8
+1002bc44:	10070fd8 	.word	0x10070fd8
 1002bc48:	00000751 	.word	0x00000751
 1002bc4c:	20011400 	.word	0x20011400
 1002bc50:	20011589 	.word	0x20011589
 1002bc54:	00000724 	.word	0x00000724
-1002bc58:	10070fc0 	.word	0x10070fc0
+1002bc58:	10070fd0 	.word	0x10070fd0
 1002bc5c:	2300      	movs	r3, #0
 1002bc5e:	22a5      	movs	r2, #165	@ 0xa5
 1002bc60:	54bb      	strb	r3, [r7, r2]
@@ -84098,7 +84098,7 @@ Disassembly of section .text:
 1002c46c:	2001131c 	.word	0x2001131c
 1002c470:	20011320 	.word	0x20011320
 1002c474:	1002a959 	.word	0x1002a959
-1002c478:	100717e4 	.word	0x100717e4
+1002c478:	100717f4 	.word	0x100717f4
 1002c47c:	100298a9 	.word	0x100298a9
 1002c480:	20011324 	.word	0x20011324
 1002c484:	20011334 	.word	0x20011334
@@ -84561,7 +84561,7 @@ Disassembly of section .text:
 1002c89c:	200116c8 	.word	0x200116c8
 1002c8a0:	00000751 	.word	0x00000751
 1002c8a4:	2001131c 	.word	0x2001131c
-1002c8a8:	100717f4 	.word	0x100717f4
+1002c8a8:	10071804 	.word	0x10071804
 1002c8ac:	20011354 	.word	0x20011354
 1002c8b0:	10033afc 	.word	0x10033afc
 1002c8b4:	00000764 	.word	0x00000764
@@ -85039,7 +85039,7 @@ Disassembly of section .text:
 1002cd54:	10029f8d 	.word	0x10029f8d
 1002cd58:	2001147c 	.word	0x2001147c
 1002cd5c:	200113d8 	.word	0x200113d8
-1002cd60:	100717f4 	.word	0x100717f4
+1002cd60:	10071804 	.word	0x10071804
 1002cd64:	20011354 	.word	0x20011354
 1002cd68:	10033afc 	.word	0x10033afc
 1002cd6c:	00000764 	.word	0x00000764
@@ -85288,7 +85288,7 @@ Disassembly of section .text:
 1002cfc8:	20011464 	.word	0x20011464
 1002cfcc:	100339f8 	.word	0x100339f8
 1002cfd0:	00000bdd 	.word	0x00000bdd
-1002cfd4:	10070fb8 	.word	0x10070fb8
+1002cfd4:	10070fc8 	.word	0x10070fc8
 
 1002cfd8 <sm_channel_handler>:
 1002cfd8:	b5f0      	push	{r4, r5, r6, r7, lr}
@@ -85675,9 +85675,9 @@ Disassembly of section .text:
 1002d30a:	7153      	strb	r3, [r2, #5]
 1002d30c:	e6ad      	b.n	1002d06a <sm_channel_handler+0x92>
 1002d30e:	46c0      	nop			@ (mov r8, r8)
-1002d310:	1007179c 	.word	0x1007179c
+1002d310:	100717ac 	.word	0x100717ac
 1002d314:	0000071c 	.word	0x0000071c
-1002d318:	10071640 	.word	0x10071640
+1002d318:	10071650 	.word	0x10071650
 1002d31c:	10032f40 	.word	0x10032f40
 1002d320:	10033d3c 	.word	0x10033d3c
 1002d324:	000013b5 	.word	0x000013b5
@@ -85687,7 +85687,7 @@ Disassembly of section .text:
 1002d334:	2001161a 	.word	0x2001161a
 1002d338:	0000073c 	.word	0x0000073c
 1002d33c:	2001155b 	.word	0x2001155b
-1002d340:	10071770 	.word	0x10071770
+1002d340:	10071780 	.word	0x10071780
 1002d344:	2001159a 	.word	0x2001159a
 1002d348:	200115ba 	.word	0x200115ba
 1002d34c:	20003290 	.word	0x20003290
@@ -85696,7 +85696,7 @@ Disassembly of section .text:
 1002d358:	200113c0 	.word	0x200113c0
 1002d35c:	10033bac 	.word	0x10033bac
 1002d360:	0000117e 	.word	0x0000117e
-1002d364:	10071784 	.word	0x10071784
+1002d364:	10071794 	.word	0x10071794
 1002d368:	2001156b 	.word	0x2001156b
 1002d36c:	200115da 	.word	0x200115da
 1002d370:	10033be0 	.word	0x10033be0
@@ -91112,11 +91112,11 @@ Disassembly of section .data:
 20001048:	f000 f8ee 	bl	20001228 <__tud_event_hook_cb_veneer>
 2000104c:	e7c7      	b.n	20000fde <dcd_event_handler+0x152>
 2000104e:	46c0      	nop			@ (mov r8, r8)
-20001050:	10034578 	.word	0x10034578
+20001050:	10034588 	.word	0x10034588
 20001054:	20031910 	.word	0x20031910
 20001058:	20001f5c 	.word	0x20001f5c
 2000105c:	20001f04 	.word	0x20001f04
-20001060:	10034594 	.word	0x10034594
+20001060:	100345a4 	.word	0x100345a4
 20001064:	2003190e 	.word	0x2003190e
 20001068:	20001d54 	.word	0x20001d54
 
