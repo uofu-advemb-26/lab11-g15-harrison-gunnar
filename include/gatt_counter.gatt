@@ -1,5 +1,5 @@
 PRIMARY_SERVICE, GAP_SERVICE
-CHARACTERISTIC, GAP_DEVICE_NAME, READ, "Harrison and Gunnar Device"
+CHARACTERISTIC, GAP_DEVICE_NAME, READ, "Harrison and Gunnar"
 
 // add Battery Service
 #import <battery_service.gatt>
