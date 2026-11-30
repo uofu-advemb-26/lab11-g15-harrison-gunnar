@@ -56,6 +56,8 @@
 #include "btstack.h"
 #include "ble/gatt-service/battery_service_server.h"
 
+#include <temp_sense.h>
+
 #define HEARTBEAT_PERIOD_MS 1000
 
 /* @section Main Application Setup
@@ -221,6 +223,10 @@ static uint16_t att_read_callback(hci_con_handle_t connection_handle, uint16_t a
     if (att_handle == ATT_CHARACTERISTIC_0000FF11_0000_1000_8000_00805F9B34FB_01_VALUE_HANDLE){
         return att_read_callback_handle_blob((const uint8_t *)counter_string, counter_string_len, offset, buffer, buffer_size);
     }
+    if (att_handle == ATT_CHARACTERISTIC_2A6E_01_VALUE_HANDLE){
+        int16_t temp_centi = (int16_t)(temperature_poll() * 100.0f);
+        return att_read_callback_handle_blob((const uint8_t *)&temp_centi, sizeof(temp_centi), offset, buffer, buffer_size);
+    }
     return 0;
 }
 /* LISTING_END */
@@ -259,6 +265,8 @@ int btstack_main(void);
 int btstack_main(void)
 {
     le_counter_setup();
+
+    temperature_setup();
 
     // turn on!
 	hci_power_control(HCI_POWER_ON);

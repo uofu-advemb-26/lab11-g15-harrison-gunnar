@@ -34,6 +34,20 @@ static void packet_handler(uint8_t packet_type, uint16_t channel, uint8_t *packe
             gap_local_bd_addr(local_addr);
             printf("BTstack up and running on %s.\n", bd_addr_to_str(local_addr));
             break;
+
+        case HCI_EVENT_LE_META:
+            switch(hci_event_le_meta_get_subevent_code(packet)){
+                case HCI_SUBEVENT_LE_CONNECTION_COMPLETE:
+                    printf("LE Connection established\n");
+                    break;
+                default:
+                    break;
+            }
+            break;
+
+        case HCI_EVENT_DISCONNECTION_COMPLETE:
+            printf("Disconnected, reason 0x%02x\n", hci_event_disconnection_complete_get_reason(packet));
+            break;
         default:
             break;
     }
